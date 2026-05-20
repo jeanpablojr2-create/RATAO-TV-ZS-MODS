@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RATAO TV ZS MODS</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #0b0b0b;
+            color: #e5e5e5;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #141414;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 3px solid #ff0000;
+        }
+
+        .header-title-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo-container {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 12px rgba(255, 0, 0, 0.6);
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #ff0000;
+            font-size: 2.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .visitor-counter {
+            color: #04d361;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        /* 🕰️ DESIGN DO RELÓGIO DIGITAL */
+        .clock-container {
+            background-color: #000;
+            border: 1px solid #333;
+            border-radius: 6px;
+            display: inline-block;
+            padding: 8px 15px;
+            margin-top: 12px;
+            box-shadow: inset 0 0 8px rgba(255, 0, 0, 0.2);
+        }
+        .clock-time {
+            color: #ff0000;
+            font-size: 1.5rem;
+            font-family: monospace;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .clock-date {
+            color: #aaa;
+            font-size: 0.85rem;
+            margin-top: 3px;
+            text-transform: uppercase;
+        }
+
+        /* 🔒 BARRA DE LOGIN FIXA NO TOPO */
+        .login-fixo-container {
+            background-color: #111;
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #222;
+        }
+        .login-fixo-container input {
+            background-color: #000;
+            border: 1px solid #ff0000;
+            color: #fff;
+            padding: 8px;
+            border-radius: 4px;
+            width: 150px;
+            text-align: center;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+        .btn-acessar {
+            background-color: #ff0000;
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* ⚙️ PAINEL ADMINISTRATIVO */
+        #adm-panel {
+            display: none; /* Fica escondido até por a senha */
+            background-color: #1a1a1a;
+            border: 2px dashed #ff0000;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 40px;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #fff; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 10px; background-color: #0b0b0b;
+            border: 1px solid #333; border-radius: 4px; color: #fff;
+            box-sizing: border-box;
+        }
+
+        .adm-divider {
+            border-top: 2px solid #ff0000;
+            margin: 25px 0 15px 0;
+            padding-top: 15px;
+        }
+
+        .btn-postar {
+            background-color: #ff0000; color: #fff; border: none;
+            padding: 12px 20px; font-weight: bold; border-radius: 4px;
+            cursor: pointer; width: 100%; text-transform: uppercase;
+        }
+
+        /* Caixa de Saída de Código */
+        #code-output-container {
+            display: none;
+            background-color: #000;
+            border: 2px solid #04d361;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        #code-output {
+            width: 100%; height: 150px; background-color: #111; color: #04d361;
+            font-family: monospace; border: 1px solid #333; padding: 10px; box-sizing: border-box;
+        }
+
+        /* Cards de modificações */
+        .mod-card {
+            background-color: #141414; border-radius: 8px; padding: 25px;
+            border-left: 5px solid #ff0000; margin-bottom: 25px; position: relative;
+        }
+
+        .btn-editar-mod {
+            display: none; 
+            position: absolute; 
+            top: 20px; 
+            right: 20px;
+            background-color: #333; 
+            border: 1px solid #ff0000; 
+            color: #fff;
+            padding: 6px 12px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-weight: bold;
+        }
+
+        .mod-title { font-size: 1.6rem; margin-top: 0; }
+        .mod-description { color: #b3b3b3; line-height: 1.5; }
+        .mod-image { width: 100%; max-height: 350px; object-fit: cover; border-radius: 6px; margin: 15px 0; }
+        
+        .btn-download {
+            display: inline-block; background-color: #ff0000; color: #fff;
+            text-decoration: none; padding: 10px 25px; border-radius: 4px; font-weight: bold;
+        }
+
+        .reactions-section { margin-top: 20px; border-top: 1px solid #222; padding-top: 15px; }
+        .btn-reaction { background-color: #222; border: 1px solid #333; color: #fff; padding: 6px 12px; border-radius: 20px; cursor: pointer; margin-right: 8px; }
+
+        /* Botão Flutuante do YouTube */
+        .youtube-float-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #ff0000;
+            color: #ffffff;
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://youtube.com/@rataotvzs?si=fAc_2k7vNs7jHlPH" target="_blank" class="youtube-float-btn">Meu Canal</a>
+
+    <header>
+        <div class="header-title-container">
+            <div class="logo-container">
+                <img id="header-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='black'/><text x='50%' y='65%' font-size='40' font-family='sans-serif' font-weight='bold' fill='red' text-anchor='middle'>R</text></svg>" alt="Logo">
+            </div>
+            <h1 id="main-app-title">RATAO TV ZS MODS</h1>
+        </div>
+        <div class="visitor-counter">🟢 18 Visitantes Online</div>
+        
+        <div class="clock-container">
+            <div id="app-clock-time" class="clock-time">00:00:00</div>
+            <div id="app-clock-date" class="clock-date">Carregando Data...</div>
+        </div>
+    </header>
+
+    <div class="login-fixo-container" id="barra-login">
+        <input type="password" id="pass-input" placeholder="Senha do ADM">
+        <button class="btn-acessar" onclick="verificarSenha()">Entrar no ADM</button>
+    </div>
+
+    <main>
+        <div id="adm-panel">
+            
+            <h2 style="color:#ff0000; margin-top:0;">⚙️ Configurações do App</h2>
+            <div class="form-group">
+                <label>Link da Imagem da LOGO Principal:</label>
+                <input type="text" id="adm-logo-url" placeholder="Insira o link da nova logo">
+            </div>
+            <div class="form-group">
+                <label>Nome / Título Principal do App:</label>
+                <input type="text" id="adm-app-title-input" placeholder="Ex: RATAO TV ZS MODS">
+            </div>
+            
+            <button class="btn-postar" style="background-color: #04d361; margin-bottom: 20px;" onclick="salvarConfiguracoesPrincipais()">Salvar Logo e Título</button>
+
+            <div class="adm-divider"></div>
+
+            <h2 id="panel-title" style="color:#ff0000; margin-top:0;">Postar Novo Mod</h2>
+            <input type="hidden" id="edit-target-id" value="">
+            
+            <div class="form-group">
+                <label>Título do Mod:</label>
+                <input type="text" id="adm-title" placeholder="Ex: Resident Evil 4 Remake">
+            </div>
+            <div class="form-group">
+                <label>Descrição do Mod:</label>
+                <textarea id="adm-desc" rows="3" placeholder="Escreva sobre o mod..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Link da Imagem do Mod:</label>
+                <input type="text" id="adm-img" placeholder="https://site.com/foto.png">
+            </div>
+            <div class="form-group">
+                <label>Link de Download:</label>
+                <input type="text" id="adm-link" placeholder="https://www.mediafire.com/...">
+            </div>
+            <button class="btn-postar" id="btn-salvar" onclick="salvarMod()">Aplicar e Publicar Mod</button>
+
+            <div id="code-output-container">
+                <div class="adm-divider"></div>
+                <p style="color: #04d361; font-weight: bold; margin-bottom:5px;">↓ CÓDIGO ATUALIZADO! COPIE ABAIXO: ↓</p>
+                <textarea id="code-output" readonly onclick="this.select()"></textarea>
+                <p style="font-size: 0.8rem; color: #aaa; margin-top:5px;">Substitua todo o código antigo no MT Manager por este novo e salve!</p>
+            </div>
+        </div>
+
+        <div id="mods-container">
+
+            <div class="mod-card" id="post-1">
+                <button class="btn-editar-mod" onclick="prepararEdicao('post-1')">✏️ Editar Mod</button>
+                <h2 class="mod-title">Resident Evil 4 Remake - Munição Infinita</h2>
+                <p class="mod-description">Mod que libera munição infinita para todas as armas. Instalação via Fluffy Mod Manager.</p>
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="Demonstração" class="mod-image">
+                <a href="https://www.mediafire.com" target="_blank" class="btn-download">⬇ Baixar Mod</a>
+                
+                <div class="reactions-section">
+                    <button class="btn-reaction" onclick="reagir(this)">👍 <span>14</span></button>
+                    <button class="btn-reaction" onclick="reagir(this)">🔥 <span>38</span></button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // 🕰️ SCRIPT DO RELÓGIO (Horário de Brasília / Tempo Real)
+        function iniciarRelogio() {
+            setInterval(function() {
+                var agora = new Date();
+                
+                // Força o fuso horário para o de Brasília (America/Sao_Paulo)
+                var horaBrasilia = agora.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                var dataBrasilia = agora.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+                
+                document.getElementById('app-clock-time').innerText = horaBrasilia;
+                document.getElementById('app-clock-date').innerText = dataBrasilia;
+            }, 1000);
+        }
+        iniciarRelogio();
+
+        // 🔒 SISTEMA DE SENHA DO ADM
+        function verificarSenha() {
+            var input = document.getElementById('pass-input').value;
+            if(input === "0510") {
+                document.getElementById('barra-login').style.display = 'none';
+                document.getElementById('adm-panel').style.display = 'block';
+                
+                var btns = document.getElementsByClassName('btn-editar-mod');
+                for(var i = 0; i < btns.length; i++) {
+                    btns[i].style.display = 'block';
+                }
+                
+                document.getElementById('adm-logo-url').value = document.getElementById('header-img').src;
+                document.getElementById('adm-app-title-input').value = document.getElementById('main-app-title').innerText;
+            } else {
+                alert("Senha Incorreta!");
+            }
+            document.getElementById('pass-input').value = '';
+        }
+
+        function salvarConfiguracoesPrincipais() {
+            var novaLogo = document.getElementById('adm-logo-url').value;
+            var novoTitulo = document.getElementById('adm-app-title-input').value;
+
+            if(novaLogo.trim() !== "") document.getElementById('header-img').src = novaLogo;
+            if(novoTitulo.trim() !== "") document.getElementById('main-app-title').innerText = novoTitulo;
+
+            alert("Alterado com sucesso!");
+            gerarCodigoHTML();
+        }
+
+        function prepararEdicao(idCard) {
+            var card = document.getElementById(idCard);
+            document.getElementById('panel-title').innerText = "✏️ Editando Mod";
+            document.getElementById('edit-target-id').value = idCard;
+            document.getElementById('adm-title').value = card.querySelector('.mod-title').innerText;
+            document.getElementById('adm-desc').value = card.querySelector('.mod-description').innerText;
+            var img = card.querySelector('.mod-image');
+            document.getElementById('adm-img').value = img ? img.src : "";
+            document.getElementById('adm-link').value = card.querySelector('.btn-download').href;
+            document.getElementById('btn-salvar').innerText = "Salvar Alterações";
+        }
+
+        function salvarMod() {
+            var idAlvo = document.getElementById('edit-target-id').value;
+            var titulo = document.getElementById('adm-title').value;
+            var descricao = document.getElementById('adm-desc').value;
+            var imagemUrl = document.getElementById('adm-img').value;
+            var downloadLink = document.getElementById('adm-link').value;
+
+            if(titulo.trim() === "" || descricao.trim() === "") {
+                alert("Preencha o título e a descrição!");
+                return;
+            }
+
+            if(idAlvo === "") {
+                var novoId = 'post-' + Math.floor(Math.random() * 100000);
+                var card = document.createElement('div');
+                card.className = 'mod-card';
+                card.id = novoId;
+                var estruturaImagem = imagemUrl ? '<img src="'+imagemUrl+'" class="mod-image">' : '';
+
+                card.innerHTML = `
+                    <button class="btn-editar-mod" style="display:block;" onclick="prepararEdicao('${novoId}')">✏️ Editar Mod</button>
+                    <h2 class="mod-title">${titulo}</h2>
+                    <p class="mod-description">${descricao}</p>
+                    ${estruturaImagem}
+                    <a href="${downloadLink || '#'}" target="_blank" class="btn-download">⬇ Baixar Mod</a>
+                    <div class="reactions-section">
+                        <button class="btn-reaction" onclick="reagir(this)">👍 <span>0</span></button>
+                        <button class="btn-reaction" onclick="reagir(this)">🔥 <span>0</span></button>
+                    </div>
+                `;
+                var container = document.getElementById('mods-container');
+                container.insertBefore(card, container.firstChild);
+            } else {
+                var card = document.getElementById(idAlvo);
+                card.querySelector('.mod-title').innerText = titulo;
+                card.querySelector('.mod-description').innerText = descricao;
+                card.querySelector('.btn-download').href = downloadLink || '#';
+                var imgTag = card.querySelector('.mod-image');
+                if(imagemUrl) {
+                    if(imgTag) { imgTag.src = imagemUrl; } 
+                    else {
+                        imgTag = document.createElement('img');
+                        imgTag.className = 'mod-image';
+                        imgTag.src = imagemUrl;
+                        card.insertBefore(imgTag, card.querySelector('.btn-download'));
+                    }
+                } else if(imgTag) { imgTag.remove(); }
+
+                document.getElementById('panel-title').innerText = "Postar Novo Mod";
+                document.getElementById('edit-target-id').value = "";
+                document.getElementById('btn-salvar').innerText = "Aplicar e Publicar Mod";
+            }
+            
+            document.getElementById('adm-title').value = "";
+            document.getElementById('adm-desc').value = "";
+            document.getElementById('adm-img').value = "";
+            document.getElementById('adm-link').value = "";
+            gerarCodigoHTML();
+        }
+
+        function gerarCodigoHTML() {
+            var btns = document.getElementsByClassName('btn-editar-mod');
+            for(var i = 0; i < btns.length; i++) { btns[i].style.display = 'none'; }
+            
+            document.getElementById('barra-login').style.display = 'block';
+            document.getElementById('adm-panel').style.display = 'none';
+
+            var codigoPronto = "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n" + document.documentElement.innerHTML + "\n</html>";
+            
+            for(var i = 0; i < btns.length; i++) { btns[i].style.display = 'block'; }
+            document.getElementById('barra-login').style.display = 'none';
+            document.getElementById('adm-panel').style.display = 'block';
+
+            document.getElementById('code-output').value = codigoPronto;
+            document.getElementById('code-output-container').style.display = 'block';
+        }
+
+        function reagir(btn) {
+            var span = btn.querySelector('span');
+            span.innerText = parseInt(span.innerText) + 1;
+        }
+    </script>
+</body>
+</html>
